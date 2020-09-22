@@ -17,5 +17,5 @@ The following parameters are given to the code:
 
 The code is called using the command:
 
-python makeDesignFiles.py [--minFragLen =  ] <<BR>>[--maxFragLen =  ]  [--maxLBrownEst =  ] [--binsize =  ] [removeb2b = True] [--removeAdjacent = True] [--rmapfile = <designDir>/.rmap] [--baitmapfile = <designDir>/.baitmap] [--designDir = .]
+python makeDesignFiles.py [--minFragLen =  ] <BR>[--maxFragLen =  ]  <BR>[--maxLBrownEst =  ] <BR>[--binsize =  ] <BR>[removeb2b = True] <BR>[--removeAdjacent = True] <BR>[--rmapfile = <designDir>/.rmap] <BR>[--baitmapfile = <designDir>/.baitmap] <BR>[--designDir = .]
 

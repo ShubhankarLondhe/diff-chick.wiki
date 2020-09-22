@@ -16,5 +16,6 @@ The following parameters are given to the code:
 10. Design directory address
 
 The code is called using the command:
-python makeDesignFiles.py [--minFragLen =  ] [--maxFragLen =  ]  [--maxLBrownEst =  ] [--binsize =  ] [removeb2b = True] [--removeAdjacent = True] [--rmapfile = <designDir>/.rmap] [--baitmapfile = <designDir>/.baitmap] [--designDir = .]
+
+python makeDesignFiles.py [--minFragLen =  ] <<BR>>[--maxFragLen =  ]  [--maxLBrownEst =  ] [--binsize =  ] [removeb2b = True] [--removeAdjacent = True] [--rmapfile = <designDir>/.rmap] [--baitmapfile = <designDir>/.baitmap] [--designDir = .]
 

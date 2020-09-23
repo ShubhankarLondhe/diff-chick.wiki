@@ -56,8 +56,12 @@ Each line describes a bait fragment.
 Column 1: the chromosome on which the bait fragment is found.<BR>
 Column 2: the position of the first nucleotide of the bait fragment.<BR>
 Column 3: the position of the last nucleotide of the bait fragment.<BR>
-Column 4: the fragment ID corresponding to the .rmap file.
+Column 4: the fragment ID corresponding to the .rmap file.<BR>
 Column 5: the bait ID.
+
+## Understanding the code:
+
+
 
 
 

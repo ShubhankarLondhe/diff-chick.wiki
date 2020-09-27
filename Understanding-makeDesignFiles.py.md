@@ -63,7 +63,7 @@ Column 5: the bait ID.
 
 _Note: All the fragments that are present in this file will be called **"baits"**._
 
-## Output of the code:
+## Output of the code and How the Output was obtained (Methods for each file separately given):
 
 The code outputs 3 files: .poe file, .npb file, and .nbpb file.
 

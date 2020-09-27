@@ -92,8 +92,32 @@ It is important to note that not all bait-fragment pair is considered. The dista
 4. If removeAdjacent is True, then the fragment adjacent to the bait is not considered.<BR>
 5. If the distance between bait and fragment is more than the value specified in maxLBrownEst, then the fragment is not considered.
 
+The distance between the fragment and the bait is defined by the distance between their midpoints. From the .rmap and .baitmap files, we get the information about the starting nucleotide and end nucleotide position for the fragments and baits. Let f_st and f_end denote the starting and end position of the fragment and b_st and b_end denote the starting and end position of the bait. Then the distance is given by:
 
+```
+                                  Distance = Absolute value of { [(f_st + f_end)/2] - [(b_st + b_end)/2] }
+```
 
+**Description of the .npb file:**
+
+```
+#	minFragLen=150	maxFragLen=40000	maxLBrownEst=1500000	binsize=20000	removeb2b=True	removeAdjacent=True	rmapfile=./h19_chr20and21.rmap	baitmapfile=./h19_chr20and21.baitmap
+403463	4	4	3	4	1	4	4	6	6	1	1	3	4	2	1	2	2	2	1	4	5	4	4	3	3	2	3	3	1	3	4	7	2	2	4	5	2	2	2	1	8	2	4	2	7	1	5	8	6	6	3	3	8	4	5	2	5	5	5	8	5	3	0	1	4	6	2	7	9	4	6	5	8	4	5
+403475	6	6	7	6	6	6	1	1	3	4	2	1	2	2	2	1	3	5	5	4	3	3	2	3	3	1	3	4	7	2	2	4	5	2	2	2	1	8	2	4	2	6	2	5	8	6	6	3	3	7	5	5	2	5	5	5	8	5	3	0	1	4	6	2	6	10	4	6	5	8	4	4	6	4	5
+403482	4	7	8	10	6	2	4	4	1	2	2	1	3	0	4	5	4	5	2	4	2	3	2	2	3	3	8	2	2	3	6	1	2	3	1	8	2	3	3	4	3	5	8	6	7	2	3	8	5	5	2	5	4	6	5	7	4	0	1	3	7	1	5	11	4	7	4	7	6	3	7	3	5	5	5
+403491	8	9	4	3	7	9	4	4	2	2	2	1	3	5	4	5	3	3	2	3	3	1	3	4	7	2	2	3	6	2	2	2	1	8	2	3	3	5	3	5	8	5	7	2	4	7	5	5	2	5	4	6	6	6	4	0	1	4	6	2	5	11	4	6	5	7	5	4	6	4	5	4	5	4	4
+```
+The first line of the file describes the parameters given to the code.
+
+In order to understand the output in the rest of the lines, the implementation of bins has to be understood first. Bins are created with respect to a bait. The number of bins created around a bait is given by the formula:
+
+```
+                                            Number of bins = round ( maxLBrownEst / binsize )
+```
+
+As we can see from the header of the .npb file, maxLBrownEst = 1500000 and binsize = 20000. Hence the number of bins should be 75. Now we go to the output file. The first column of the output file describes the bait ID. There are 75 columns after the bait ID column each representing a bin. Column 2 represents the bin closest to the bait and the consecutive columns represent bins with increasing distance from the bait. So column 76 has the bin which is farthest away from the bait.
+
+Before talking about the numbers that are in these columns, we need to be clear about the directional invariance. 
 
 
 

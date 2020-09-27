@@ -95,7 +95,7 @@ It is important to note that not all bait-fragment pair is considered. The dista
 The distance between the fragment and the bait is defined by the distance between their midpoints. From the .rmap and .baitmap files, we get the information about the starting nucleotide and end nucleotide position for the fragments and baits. Let f_st and f_end denote the starting and end position of the fragment and b_st and b_end denote the starting and end position of the bait. Then the distance is given by:
 
 ```
-                                  Distance = Absolute value of { [(f_st + f_end)/2] - [(b_st + b_end)/2] }
+                    Distance = Absolute value of { [(f_st + f_end)/2] - [(b_st + b_end)/2] }
 ```
 
 **Description of the .npb file:**
@@ -112,7 +112,7 @@ The first line of the file describes the parameters given to the code.
 In order to understand the output in the rest of the lines, the implementation of bins has to be understood first. Bins are created with respect to a bait. The number of bins created around a bait is given by the formula:
 
 ```
-                                            Number of bins = round ( maxLBrownEst / binsize )
+                            Number of bins = round ( maxLBrownEst / binsize )
 ```
 
 As we can see from the header of the .npb file, maxLBrownEst = 1500000 and binsize = 20000. Hence the number of bins should be 75. Now we go to the output file. The first column of the output file describes the bait ID. There are 75 columns after the bait ID column each representing a bin. Column 2 represents the bin closest to the bait and the consecutive columns represent bins with increasing distance from the bait. So column 76 has the bin which is farthest away from the bait.

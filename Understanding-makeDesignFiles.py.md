@@ -92,6 +92,8 @@ It is important to note that not all bait-fragment pair is considered. The dista
 4. If removeAdjacent is True, then the fragment adjacent to the bait is not considered.<BR>
 5. If the distance between bait and fragment is more than the value specified in maxLBrownEst, then the fragment is not considered.
 
+_Note: If a bait-fragment pair satisfy all these conditions, then I shall call the pair **valid bait-fragment pair**.
+
 The distance between the fragment and the bait is defined by the distance between their midpoints. From the .rmap and .baitmap files, we get the information about the starting nucleotide and end nucleotide position for the fragments and baits. Let f_st and f_end denote the starting and end position of the fragment and b_st and b_end denote the starting and end position of the bait. Then the distance is given by:
 
 ```
@@ -117,8 +119,16 @@ In order to understand the output in the rest of the lines, the implementation o
 
 As we can see from the header of the .npb file, maxLBrownEst = 1500000 and binsize = 20000. Hence the number of bins should be 75. Now we go to the output file. The first column of the output file describes the bait ID. There are 75 columns after the bait ID column each representing a bin. Column 2 represents the bin closest to the bait and the consecutive columns represent bins with increasing distance from the bait. So column 76 has the bin which is farthest away from the bait.
 
-Before talking about the numbers that are in these columns, we need to be clear about the directional invariance. 
+Before talking about the numbers that are in these columns, we need to be clear about the directional invariance. Let's consider 2 fragments. Both these fragments are at a distance of 10,000 from the bait. But one fragment (let's call it A) is to the right of the bait and the other (let's call it B) is to the left. Therefore these two fragments are in different directions with respect to the bait. But they will still be put in the same bin since what matters is their distance from the bait and not the direction in which they are found.
 
+Now, in the output file, the numbers that are in column 2 - 76 are the number of fragments that are in the bins which each column corresponds to. A fragment goes to the bin n (bin 1 is closest and bin 76 is farthest) where:
+
+```
+                                       n = floor ( d / binsize )
+where d is the distance between bait and fragment.
+```
+
+**Note: **The fragment will only be considered for the given bait if the bait-fragment pair is a valid bait-fragment pair.
 
 
 

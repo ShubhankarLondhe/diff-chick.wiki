@@ -92,7 +92,7 @@ It is important to note that not all bait-fragment pair is considered. The dista
 4. If removeAdjacent is True, then the fragment adjacent to the bait is not considered.<BR>
 5. If the distance between bait and fragment is more than the value specified in maxLBrownEst, then the fragment is not considered.
 
-_Note: If a bait-fragment pair satisfy all these conditions, then I shall call the pair **valid bait-fragment pair**.
+_Note: If a bait-fragment pair satisfy all these 5 conditions, then I shall call the pair **valid bait-fragment pair**._
 
 The distance between the fragment and the bait is defined by the distance between their midpoints. From the .rmap and .baitmap files, we get the information about the starting nucleotide and end nucleotide position for the fragments and baits. Let f_st and f_end denote the starting and end position of the fragment and b_st and b_end denote the starting and end position of the bait. Then the distance is given by:
 
@@ -128,7 +128,7 @@ Now, in the output file, the numbers that are in column 2 - 76 are the number of
 where d is the distance between bait and fragment.
 ```
 
-**Note: **The fragment will only be considered for the given bait if the bait-fragment pair is a valid bait-fragment pair.
+**Note:** The fragment will only be considered for the given bait if the bait-fragment pair is a valid bait-fragment pair (Conditions for this is given in "**Description of the .poe file**"). 
 
 
 
